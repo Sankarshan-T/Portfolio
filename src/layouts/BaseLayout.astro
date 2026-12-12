@@ -9,14 +9,22 @@ import "../styles/global.css";
 		<link rel="icon" href="/favicon.png" type="image/png" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="generator" content={Astro.generator} />
+		<meta property="og:title" content="coolcream" />
+		<meta
+			property="og:description"
+			content="the portfolio website of coolcream"
+		/>
+		<meta
+			property="og:image"
+			content={new URL("/favicon.png", Astro.site)}
+		/>
+		<meta property="og:url" content="www.coolcream.ink" />
 		<title>coolcream</title>
 	</head>
 	<body>
 		<Sidebar />
 
-		<main
-			class="custom-cursor-area background p-16 min-h-screen w-full overflow-x-hidden"
-		>
+		<main class="custom-cursor-area background p-16 min-h-screen w-full overflow-x-hidden">
 			<slot />
 		</main>
 
