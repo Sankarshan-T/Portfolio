@@ -1,6 +1,6 @@
 export function initEasterEggs() {
     console.log(
-        "%c🧊 Hmmmph so you managed to get here i see... 😩",
+        "%c🧊 Hmmmph so you managed to get here i see... well done!",
         "color: #1e3a8a; font-size: 16px; font-weight: bold; font-family: monospace; background: #dbeafe; padding: 8px; border-radius: 4px;"
     );
     console.log("Check out my source code on GitHub: github.com/Sankarshan-T/porfolio");
