@@ -27,19 +27,19 @@
 #cursor-normal {
   height: 10px;
   width: 10px;
-  border: 1px solid rgb(31, 47, 124);
+  border: 1px solid var(--cursor-border);
   border-radius: 100%;
-  background: rgba(41, 58, 143, 0.863);
-  box-shadow: 0px 0px 15px 5px rgb(118, 140, 255);
+  background: var(--cursor-fill);
+  box-shadow: 0px 0px 15px 5px var(--cursor-glow);
 }
 
 #cursor-pointer {
   height: 15px;
   width: 15px;
-  border: 1px solid rgb(31, 47, 124);
+  border: 1px solid var(--cursor-border);
   border-radius: 100%;
-  background: rgba(41, 58, 143, 0.663);
-  box-shadow: 0px 0px 15px 5px rgb(118, 140, 255);
+  background: var(--cursor-fill);
+  box-shadow: 0px 0px 15px 5px var(--cursor-glow);
 }
 
 ::-webkit-scrollbar {
@@ -49,26 +49,26 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #94cfff;
-  border-left: 1px solid rgba(10, 20, 114, 0.1);
+  background: var(--scroll-track);
+  border-left: 1px solid var(--scroll-track);
   cursor: none;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(41, 58, 143, 0.7);
+  background: var(--scroll-thumb);
   border-radius: 100px;
-  border: 2px solid #94cfff;
+  border: 2px solid var(--scroll-track);
   cursor: none;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(41, 58, 143, 1);
+  background: var(--cursor-fill);
   cursor: none;
 }
 
 @supports (scrollbar-color: auto) {
   html {
-    scrollbar-color: rgba(41, 58, 143, 0.7) #94cfff;
+    scrollbar-color: var(--scroll-thumb) var(--scroll-track);
     scrollbar-width: thin;
     cursor: none;
   }
@@ -116,6 +116,17 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  --color-page: var(--page-bg);
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-edge: var(--edge);
+  --color-edge-subtle: var(--edge-subtle);
+  --color-glow: var(--glow);
+  --color-heading: var(--heading);
+  --color-body: var(--body);
+  --color-link: var(--link);
+  --color-link-hover: var(--link-hover);
 }
 
 :root {
@@ -153,6 +164,31 @@
   --sidebar-ring: oklch(0.723 0.014 214.4);
 }
 
+:root {
+  --brand-from: rgba(41, 58, 143, 1);
+  --brand-to: rgba(184, 0, 0, 1);
+
+  --page-bg: #94cfff;
+  --page-dot: rgba(10, 20, 114, 0.15);
+
+  --surface: oklch(0.932 0.032 255.585 / 50%);
+  --surface-subtle: oklch(0.882 0.059 254.128 / 40%);
+  --edge: oklch(0.707 0.165 254.624);
+  --edge-subtle: oklch(0.707 0.165 254.624 / 40%);
+  --glow: oklch(0.707 0.165 254.624);
+
+  --heading: oklch(0.379 0.146 265.522);
+  --body: oklch(0.424 0.199 265.638);
+  --link: oklch(0.488 0.243 264.376);
+  --link-hover: oklch(0.379 0.146 265.522);
+
+  --scroll-track: #94cfff;
+  --scroll-thumb: rgba(41, 58, 143, 0.7);
+  --cursor-fill: rgba(41, 58, 143, 0.863);
+  --cursor-border: rgb(31, 47, 124);
+  --cursor-glow: rgb(118, 140, 255);
+}
+
 .dark {
   --background: oklch(0.148 0.004 228.8);
   --foreground: oklch(0.987 0.002 197.1);
@@ -187,6 +223,82 @@
   --sidebar-ring: oklch(0.56 0.021 213.5);
 }
 
+:root[data-theme="vscode"] {
+  color-scheme: dark;
+
+  --page-bg: #1e1e1e;
+  --page-dot: rgba(255, 255, 255, 0.04);
+
+  --surface: #252526;
+  --surface-subtle: #2d2d30;
+  --edge: #3c3c3c;
+  --edge-subtle: #333333;
+  --glow: rgba(0, 122, 204, 0.35);
+
+  --heading: #ffffff;
+  --body: #cccccc;
+  --link: #569cd6;
+  --link-hover: #9cdcfe;
+  --brand-from: #569cd6;
+  --brand-to: #c586c0;
+
+  --scroll-track: #1e1e1e;
+  --scroll-thumb: rgba(121, 121, 121, 0.5);
+  --cursor-fill: rgba(0, 122, 204, 0.8);
+  --cursor-border: #007acc;
+  --cursor-glow: rgba(0, 122, 204, 0.6);
+
+  --background: #1e1e1e;
+  --foreground: #d4d4d4;
+  --card: #252526;
+  --card-foreground: #d4d4d4;
+  --popover: #252526;
+  --popover-foreground: #d4d4d4;
+  --primary: #0e639c;
+  --primary-foreground: #ffffff;
+  --secondary: #3a3d41;
+  --secondary-foreground: #ffffff;
+  --muted: #2d2d30;
+  --muted-foreground: #9d9d9d;
+  --accent: #2a2d2e;
+  --accent-foreground: #ffffff;
+  --destructive: #f48771;
+  --border: #3c3c3c;
+  --input: #3c3c3c;
+  --ring: #007acc;
+
+  --vs-titlebar: #3c3c3c;
+  --vs-activity: #333333;
+  --vs-sidebar: #252526;
+  --vs-tabbar: #252526;
+  --vs-status: #007acc;
+
+  --vs-hover: #2a2d2e;
+  --vs-selected: #37373d;
+  --vs-tab-inactive: #2d2d2d;
+}
+
+:root[data-theme="vscode"] {
+  --radius: 0.25rem;
+
+  font-family: "Cascadia Code", "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+
+:root[data-theme="vscode"] .border-2 {
+  border-width: 1px;
+}
+
+:root[data-theme="vscode"] .backdrop-blur-xl {
+  backdrop-filter: none;
+}
+
+:root[data-theme="vscode"] img.mix-blend-multiply {
+  mix-blend-mode: normal;
+  background: #fff;
+  padding: 4px;
+  border-radius: 4px;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -204,5 +316,279 @@
 
   html {
     @apply font-sans;
+  }
+}
+
+.vs-only {
+  display: none;
+}
+
+.vs-gutter {
+  display: none;
+}
+
+.vs-panel {
+  display: none;
+}
+
+.vs-text-code {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  :root[data-theme="vscode"] {
+    & body {
+      display: grid;
+      height: 100vh;
+      overflow: hidden;
+      grid-template-columns: 48px 240px minmax(0, 1fr);
+      grid-template-rows: 30px 35px 22px minmax(0, 1fr) auto 22px;
+      grid-template-areas:
+        "title    title    title"
+        "activity explorer tabs"
+        "activity explorer crumbs"
+        "activity explorer editor"
+        "activity explorer panel"
+        "status   status   status";
+    }
+
+    & aside {
+      display: none;
+    }
+
+    & .vs-only {
+      display: flex;
+    }
+
+    & main {
+      grid-area: editor;
+      overflow: auto;
+      min-height: 0;
+      padding: 0 0 0 56px;
+      position: relative;
+      background-image: none;
+      background-color: var(--page-bg);
+    }
+
+    & .vs-titlebar {
+      grid-area: title;
+      align-items: center;
+      justify-content: center;
+      background: var(--vs-titlebar);
+      color: var(--body);
+      font-size: 12px;
+    }
+
+    & .vs-activity {
+      grid-area: activity;
+      flex-direction: column;
+      align-items: center;
+      background: var(--vs-activity);
+      padding-bottom: 8px;
+    }
+
+    & .vs-activity-btn {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      color: #858585;
+    }
+
+    & .vs-activity-btn:hover,
+    & .vs-activity-btn.active {
+      color: #fff;
+    }
+
+    & .vs-activity-btn.active {
+      box-shadow: inset 2px 0 0 #fff;
+    }
+
+    & .vs-explorer {
+      grid-area: explorer;
+      flex-direction: column;
+      background: var(--vs-sidebar);
+      color: var(--body);
+      font-size: 13px;
+      overflow-y: auto;
+    }
+
+    & .vs-explorer-title {
+      padding: 10px 20px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    & .vs-text-default {
+      display: none;
+    }
+
+    & .vs-text-code {
+      display: inline;
+    }
+
+    & .vs-folder {
+      padding: 4px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    & .vs-file {
+      display: block;
+      padding: 3px 12px 3px 28px;
+      color: var(--body);
+      text-decoration: none;
+    }
+
+    & .vs-file:hover {
+      background: var(--vs-hover);
+    }
+
+    & .vs-file.active {
+      background: var(--vs-selected);
+      color: #fff;
+    }
+
+    & .vs-tabs {
+      grid-area: tabs;
+      background: var(--vs-tabbar);
+      overflow-x: auto;
+    }
+
+    & .vs-tab {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 8px 0 14px;
+      font-size: 13px;
+      white-space: nowrap;
+      color: #969696;
+      background: var(--vs-tab-inactive);
+      border-right: 1px solid var(--vs-activity);
+    }
+
+    & .vs-tab.active {
+      background: var(--page-bg);
+      color: #fff;
+      box-shadow: inset 0 1px 0 var(--vs-status);
+    }
+
+    &[data-panel="open"] .vs-panel {
+      display: flex;
+    }
+
+    & .vs-panel {
+      grid-area: panel;
+      flex-direction: column;
+      height: 240px;
+      background: var(--page-bg);
+      border-top: 1px solid var(--edge);
+    }
+
+    & .vs-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      height: 35px;
+      padding: 0 16px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e7e7e7;
+    }
+
+    & .vs-panel-body {
+      flex: 1;
+      min-height: 0;
+      padding: 0 8px 8px 16px;
+    }
+
+    & .vs-panel .vs-terminal {
+      max-width: none;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    & .vs-panel .vs-terminal>div:first-child {
+      display: none;
+    }
+
+    & .vs-hide-terminal {
+      display: none;
+    }
+
+    & .vs-status button {
+      height: 100%;
+      padding: 0 8px;
+    }
+
+    & .vs-status button:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    & .vs-tab-close {
+      display: grid;
+      place-items: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      opacity: 0.6;
+    }
+
+    & .vs-tab-close:hover {
+      background: rgba(255, 255, 255, 0.15);
+      opacity: 1;
+    }
+
+    & .vs-crumbs {
+      grid-area: crumbs;
+      align-items: center;
+      padding: 0 16px;
+      font-size: 13px;
+      color: #a9a9a9;
+      background: var(--page-bg);
+    }
+
+    & .vs-gutter {
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 56px;
+      padding-right: 16px;
+      text-align: right;
+      white-space: pre;
+      font-size: 13px;
+      line-height: 21px;
+      color: #858585;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    & section {
+      display: none;
+      min-height: 100%;
+    }
+
+    & section.vs-active {
+      display: flex;
+    }
+
+    & .vs-status {
+      grid-area: status;
+      align-items: center;
+      gap: 12px;
+      padding: 0 10px;
+      background: var(--vs-status);
+      color: #fff;
+      font-size: 12px;
+    }
   }
 }

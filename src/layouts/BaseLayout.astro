@@ -1,5 +1,6 @@
 ---
 import Sidebar from "@/components/sidebar.astro";
+import VscodeChrome from "@/components/vscodeChrome.astro";
 import "../styles/global.css";
 ---
 
@@ -16,10 +17,20 @@ import "../styles/global.css";
 		/>
 		<meta property="og:image" content="favicon.png" />
 		<meta property="og:url" content="https://www.coolcream.ink" />
+
+		<script is:inline>
+			try {
+				if (localStorage.getItem("theme") === "vscode") {
+					document.documentElement.dataset.theme = "vscode";
+				}
+			} catch {}
+		</script>
+
 		<title>coolcream</title>
 	</head>
 	<body>
 		<Sidebar />
+		<VscodeChrome />
 
 		<main class="custom-cursor-area background p-16 min-h-screen w-full overflow-x-hidden">
 			<slot />
@@ -89,7 +100,7 @@ import "../styles/global.css";
 	}
 
 	.background {
-		--dot-color: rgba(10, 20, 114, 0.15);
+		--dot-color: var(--page-dot);
 		--dot-size: 2px;
 		--dot-space: 24px;
 
@@ -99,7 +110,7 @@ import "../styles/global.css";
 			transparent 0
 		);
 		background-size: var(--dot-space) var(--dot-space);
-		background-color: #94cfff;
+		background-color: var(--page-bg);
 	}
 
 	@media (min-width: 768px) {

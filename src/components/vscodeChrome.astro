@@ -1,0 +1,275 @@
+---
+import { Files, Settings } from "@lucide/astro";
+import { files, pages } from "../lib/files";
+import Terminal from "./terminal";
+---
+
+<header class="vs-only vs-titlebar">
+    <span>Portfolio coolcream</span>
+</header>
+
+<nav class="vs-only vs-activity" aria-label="Activity bar">
+    <button type="button" class="vs-activity-btn active" aria-label="Explorer">
+        <Files class="size-6" />
+    </button>
+    <button
+        type="button"
+        data-theme-toggle
+        class="vs-activity-btn mt-auto"
+        aria-label="Switch back to the default theme"
+        title="Switch back to the default theme"
+    >
+        <Settings class="size-6" />
+    </button>
+</nav>
+
+<div class="vs-only vs-explorer">
+    <div class="vs-explorer-title">Explorer</div>
+    <div class="vs-folder">Portfolio</div>
+    {files.map((f) => (
+        <a href={`/#${f.id}`} data-file={f.id} class="vs-file">
+            {f.name}
+        </a>
+    ))}
+    <div class="vs-folder">Pages</div>
+    {pages.map((p) => (
+        <a href={p.path} data-page={p.path} class="vs-file">
+            {p.name}
+        </a>
+    ))}
+</div>
+
+<div class="vs-only vs-tabs" id="vs-tabs"></div>
+<div class="vs-only vs-crumbs" id="vs-crumbs"></div>
+
+<div class="vs-panel" id="vs-panel">
+    <div class="vs-panel-header">
+        <span>Terminal</span>
+        <button type="button" id="vs-panel-close" aria-label="Close panel">
+            X
+        </button>
+    </div>
+    <div class="vs-panel-body">
+        <Terminal client:load />
+    </div>
+</div>
+
+<footer class="vs-only vs-status">
+    <span>main</span>
+    <button type="button" id="vs-terminal-toggle">
+        Terminal
+    </button>
+    <span class="ml-auto" id="vs-pos">
+        Ln 1, Col 1
+    </span>
+    <span id="vs-lang"></span>
+    <button type="button" data-theme-toggle>
+        Exit VS Code theme
+    </button>
+</footer>
+
+<script>
+    import { pages } from "../lib/files";
+    import { files } from "../lib/files";
+
+    const nameOf = (id: string) => files.find((f) => f.id === id)?.name ?? id;
+
+    const sections = new Map<string, HTMLElement>();
+    document
+        .querySelectorAll<HTMLElement>("main section[id]")
+        .forEach((s) => sections.set(s.id, s));
+
+    const tabsEl = document.getElementById("vs-tabs");
+    const fileLinks = document.querySelectorAll<HTMLElement>("[data-file]");
+
+    const crumbs = document.getElementById("vs-crumbs");
+    const main = document.querySelector("main");
+    const LINE = 21;
+
+    const gutter = document.createElement("div");
+    gutter.className = "vs-gutter";
+    gutter.setAttribute("aria-hidden", "true");
+    main?.prepend(gutter);
+
+    const lang = document.getElementById("vs-lang");
+    const pos = document.getElementById("vs-pos");
+
+    main?.addEventListener("scroll", () => {
+        if (pos && main)
+            pos.textContent = `Ln ${Math.floor(main.scrollTop / LINE) + 1}, Col 1`;
+    });
+
+    const panelOpen = () => document.documentElement.dataset.panel === "open";
+
+    function setPanel(open: boolean) {
+        const root = document.documentElement;
+        if (open) root.dataset.panel = "open";
+        else delete root.dataset.panel;
+        if (open)
+            document
+                .querySelector<HTMLInputElement>("#vs-panel input")
+                ?.focus();
+    }
+
+    document
+        .getElementById("vs-terminal-toggle")
+        ?.addEventListener("click", () => setPanel(!panelOpen()));
+    document
+        .getElementById("vs-panel-close")
+        ?.addEventListener("click", () => setPanel(false));
+
+    document.addEventListener("keydown", (e) => {
+        if (document.documentElement.dataset.theme !== "vscode") return;
+        if (e.ctrlKey && e.key === "`") {
+            e.preventDefault();
+            setPanel(!panelOpen());
+        }
+    });
+
+    let resizeObs: ResizeObserver | null = null;
+    function trackGutter(el: Element | null) {
+        resizeObs?.disconnect();
+        if (!el || !main) {
+            gutter.textContent = "";
+            return;
+        }
+        resizeObs = new ResizeObserver(() => {
+            const height = Math.max(
+                el.getBoundingClientRect().height,
+                main.clientHeight,
+            );
+            const lines = Math.ceil(height / LINE);
+            gutter.textContent = Array.from(
+                { length: lines },
+                (_, i) => i + 1,
+            ).join("\n");
+        });
+        resizeObs.observe(el);
+        resizeObs.observe(main);
+    }
+
+    if (sections.size && tabsEl) {
+        let open: string[] = [];
+        let active: string | null = null;
+
+        const inVscode = () =>
+            document.documentElement.dataset.theme === "vscode" &&
+            window.matchMedia("(min-width: 768px)").matches;
+
+        function setHash(id: string | null) {
+            history.replaceState(
+                null,
+                "",
+                id ? `#${id}` : location.pathname + location.search,
+            );
+        }
+
+        function render() {
+            sections.forEach((el, id) =>
+                el.classList.toggle("vs-active", id === active),
+            );
+            fileLinks.forEach((el) =>
+                el.classList.toggle("active", el.dataset.file === active),
+            );
+
+            tabsEl!.replaceChildren(
+                ...open.map((id) => {
+                    const tab = document.createElement("div");
+                    tab.className = "vs-tab" + (id === active ? " active" : "");
+                    tab.dataset.tab = id;
+
+                    const label = document.createElement("span");
+                    label.textContent = nameOf(id);
+
+                    const close = document.createElement("button");
+                    close.type = "button";
+                    close.className = "vs-tab-close";
+                    close.setAttribute("aria-label", `Close ${nameOf(id)}`);
+                    close.textContent = "×";
+
+                    tab.append(label, close);
+                    return tab;
+                }),
+            );
+            if (crumbs) {
+                crumbs.textContent = active
+                    ? `Portfolio  ›  ${nameOf(active)}`
+                    : "";
+            }
+            trackGutter(active ? sections.get(active)! : null);
+            if (lang)
+                lang.textContent =
+                    files.find((f) => f.id === active)?.lang ?? "";
+        }
+
+        function activate(id: string, updateHash = true) {
+            if (!open.includes(id)) open.push(id);
+            active = id;
+            if (id === "guestbook") setPanel(true);
+            if (updateHash) setHash(id);
+            document.querySelector("main")?.scrollTo({ top: 0 });
+            render();
+        }
+
+        function close(id: string) {
+            const i = open.indexOf(id);
+            open = open.filter((t) => t !== id);
+            if (active === id) {
+                active = open[i] ?? open[i - 1] ?? null;
+                setHash(active);
+            }
+            render();
+        }
+
+        tabsEl.addEventListener("click", (e) => {
+            const target = e.target as HTMLElement;
+            const tab = target.closest<HTMLElement>("[data-tab]");
+            if (!tab) return;
+            const id = tab.dataset.tab!;
+            if (target.closest(".vs-tab-close")) close(id);
+            else activate(id);
+        });
+
+        document.addEventListener("click", (e) => {
+            if (!inVscode()) return;
+            const a = (e.target as HTMLElement).closest<HTMLAnchorElement>(
+                "a[href]",
+            );
+            if (!a) return;
+            const url = new URL(a.href, location.href);
+            const id = url.hash.slice(1);
+            if (url.pathname !== location.pathname || !sections.has(id)) return;
+            e.preventDefault();
+            activate(id);
+        });
+
+        window.addEventListener("hashchange", () => {
+            const id = location.hash.slice(1);
+            if (sections.has(id)) {
+                activate(id, false);
+            }
+        });
+
+        const initial = location.hash.slice(1);
+        activate(sections.has(initial) ? initial : "home", false);
+    } else {
+        trackGutter(main?.querySelector(":scope > :not(.vs-gutter)") ?? null);
+
+        const path = location.pathname.replace(/\/$/, "") || "/";
+        const page = pages.find((p) => p.path === path);
+        if (page) {
+            const tab = document.createElement("div");
+            tab.className = "vs-tab active";
+            const label = document.createElement("span");
+            label.textContent = page.name;
+            tab.append(label);
+            tabsEl?.replaceChildren(tab);
+
+            if (crumbs) crumbs.textContent = `Portfolio  ›  ${page.name}`;
+            if (lang) lang.textContent = page.lang;
+            document
+                .querySelector(`[data-page="${page.path}"]`)
+                ?.classList.add("active");
+        }
+    }
+</script>

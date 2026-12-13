@@ -186,7 +186,7 @@ export default function Terminal() {
     }
 
     return (
-        <div className="w-full max-w-3xl mx-auto bg-slate-950 text-green-400 font-mono p-4 rounded-xl shadow-2xl flex flex-col h-30vh sm:h-[35vh]">
+        <div className="vs-terminal w-full max-w-3xl mx-auto bg-slate-950 text-green-400 font-mono p-4 rounded-xl shadow-2xl flex flex-col h-30vh sm:h-[35vh]">
             <div className="mb-3 flex gap-2 shrink-0">
                 <div className="h-3 w-3 rounded-full bg-red-500"></div>
                 <div className="h-3 w-3 rounded-full bg-yellow-500"></div>

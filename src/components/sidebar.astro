@@ -1,10 +1,10 @@
 ---
-import { Home, Info, Languages, Blocks, Contact, User } from "@lucide/astro";
+import { Home, Info, Languages, Blocks, User, Code } from "@lucide/astro";
 import Hint from "./hint";
 ---
 
 <aside
-    class="fixed z-999 p-3 backdrop-blur-xl bg-blue-100/50 border-2 border-blue-400 rounded-2xl shadow-lg shadow-blue-400 transition-all duration-300
+    class="fixed z-999 p-3 backdrop-blur-xl bg-surface border-2 border-edge rounded-2xl shadow-lg shadow-glow transition-all duration-300
     bottom-4 left-1/2 -translate-x-1/2 w-[90%] max-w-md
     md:bottom-auto md:left-5 md:top-1/2 md:-translate-y-1/2 md:translate-x-0 md:w-auto md:h-auto"
 >
@@ -20,9 +20,7 @@ import Hint from "./hint";
             client:load
         >
             <a href="/#">
-                <Home
-                    class="hover:-translate-y-0.75 text-blue-700 hover:text-blue-900 transition size-5 sm:size-6"
-                />
+                <Home class="hover:-translate-y-0.75 text-link hover:text-link-hover transition size-5 sm:size-6" />
             </a>
         </Hint>
 
@@ -34,9 +32,7 @@ import Hint from "./hint";
             client:load
         >
             <a href="/#about">
-                <Info
-                    class="hover:-translate-y-0.75 text-blue-700 hover:text-blue-900 transition size-5 sm:size-6"
-                />
+                <Info class="hover:-translate-y-0.75 text-link hover:text-link-hover transition size-5 sm:size-6" />
             </a>
         </Hint>
 
@@ -48,9 +44,7 @@ import Hint from "./hint";
             client:load
         >
             <a href="/#languages">
-                <Languages
-                    class="hover:-translate-y-0.75 text-blue-700 hover:text-blue-900 transition size-5 sm:size-6"
-                />
+                <Languages class="hover:-translate-y-0.75 text-link hover:text-link-hover transition size-5 sm:size-6" />
             </a>
         </Hint>
 
@@ -62,9 +56,7 @@ import Hint from "./hint";
             client:load
         >
             <a href="/#projects">
-                <Blocks
-                    class="hover:-translate-y-0.75 text-blue-700 hover:text-blue-900 transition size-5 sm:size-6"
-                />
+                <Blocks class="hover:-translate-y-0.75 text-link hover:text-link-hover transition size-5 sm:size-6" />
             </a>
         </Hint>
         <Hint
@@ -75,10 +67,38 @@ import Hint from "./hint";
             client:load
         >
             <a href="/#guestbook">
-                <User
-                    class="hover:-translate-y-0.75 text-blue-700 hover:text-blue-900 transition size-5 sm:size-6"
-                />
+                <User class="hover:-translate-y-0.75 text-link hover:text-link-hover transition size-5 sm:size-6" />
             </a>
+        </Hint>
+        <Hint
+            label="VS Code theme"
+            side="right"
+            md-side="right"
+            sideOffset={10}
+            client:load
+        >
+            <span data-theme-toggle>
+                <Code class="hover:-translate-y-0.75 text-link hover:text-link-hover transition size-5 sm:size-6" />
+            </span>
         </Hint>
     </div>
 </aside>
+
+<script>
+    document.querySelectorAll("[data-theme-toggle]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            const root = document.documentElement;
+            const isVscode = root.dataset.theme === "vscode";
+
+            if (isVscode) {
+                delete root.dataset.theme;
+            } else {
+                root.dataset.theme = "vscode";
+            }
+
+            try {
+                localStorage.setItem("theme", isVscode ? "default" : "vscode");
+            } catch {}
+        });
+    });
+</script>

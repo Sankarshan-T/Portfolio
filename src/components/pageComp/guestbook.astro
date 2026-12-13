@@ -15,28 +15,35 @@ const entries = await db
 
 <div class="w-full max-w-3xl flex flex-col items-center mx-auto gap-y-10 px-4">
     <div class="text-center max-w-xl flex flex-col items-center gap-y-2">
-        <h1 class="text-3xl sm:text-4xl font-bold text-blue-900 font-mono tracking-tight flex items-center gap-x-2">
-            <User class="size-8 text-blue-700 shrink-0" /> My guestbook
+        <h1 class="text-3xl sm:text-4xl font-bold text-heading font-mono tracking-tight flex items-center gap-x-2">
+            <User class="size-8 text-link shrink-0" /> My guestbook
         </h1>
-        <p class="text-sm text-blue-800/80 font-light px-4">
-            Commit to guestbook.md from the terminal below!
+        <p class="text-sm text-body/80 font-light px-4">
+            <span class="vs-text-default">
+                Commit to guestbook.md from the terminal below!
+            </span>
+            <span class="vs-text-code">
+                Commit to guestbook.md from the terminal panel (Ctrl+`)!
+            </span>
         </p>
     </div>
 
-    <Terminal client:load />
+    <div class="vs-hide-terminal w-full">
+        <Terminal client:load />
+    </div>
 
     <div class="w-full space-y-4">
         {entries.map((entry) => (
             <div class="flex gap-3">
                 <div class="flex flex-col items-center shrink-0">
-                    <div class="mt-2 h-2.5 w-2.5 rounded-full bg-blue-700" />
-                    <div class="h-full w-px bg-blue-900/50" />
+                    <div class="mt-2 h-2.5 w-2.5 rounded-full bg-link" />
+                    <div class="h-full w-px bg-heading/50" />
                 </div>
 
                 <div class="flex-1 pb-4 min-w-0">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                         <div class="flex items-baseline gap-2 flex-wrap">
-                            <span class="font-semibold text-blue-950 break-words">
+                            <span class="font-semibold text-heading break-words">
                                 {entry.name}
                             </span>
 
@@ -50,19 +57,17 @@ const entries = await db
                         </span>
                     </div>
 
-                    <div class="mt-2 rounded-md border-2 border-blue-700/60 bg-blue-600/40 p-3 break-words">
-                        <p class="whitespace-pre-wrap text-sm leading-relaxed text-blue-950">
+                    <div class="mt-2 rounded-md border-2 border-link/60 bg-link/40 p-3 break-words">
+                        <p class="whitespace-pre-wrap text-sm leading-relaxed text-heading">
                             {entry.message}
                         </p>
 
-                        <div class="mt-2 flex items-center justify-between border-t-2 border-blue-700/60 pt-2 text-xs gap-2">
-                            <span class="text-blue-900 truncate">
+                        <div class="mt-2 flex items-center justify-between border-t-2 border-link/60 pt-2 text-xs gap-2">
+                            <span class="text-heading truncate">
                                 commit {entry.id.toString(10).padStart(4, "0")}
                             </span>
 
-                            <span class="text-blue-800 shrink-0">
-                                guestbook.md
-                            </span>
+                            <span class="text-body shrink-0">guestbook.md</span>
                         </div>
                     </div>
                 </div>

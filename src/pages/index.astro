@@ -3,10 +3,11 @@ export const prerender = false;
 
 import BaseLayout from "../layouts/BaseLayout.astro";
 import * as Pages from "@/components/pageComp/index.ts";
+import "@/styles/global.css";
 ---
 
 <BaseLayout>
-	<section>
+	<section id="home">
 		<Pages.Home />
 	</section>
 	<section id="about">
@@ -27,8 +28,8 @@ import * as Pages from "@/components/pageComp/index.ts";
 	.text-coolcream {
 		background: linear-gradient(
 			90deg,
-			rgba(41, 58, 143, 1) 36%,
-			rgba(184, 0, 0, 1) 88%
+			var(--brand-from) 36%,
+			var(--brand-to) 88%
 		);
 
 		-webkit-background-clip: text;
