@@ -1,7 +1,7 @@
-# My portfolio
-This has been a long pending task of mine: make a portfolio site. Idk why but i never made this when i started coding lol. So i decided to make this as a sample project to learn astro.
+# [My portfolio](https://www.coolcream.ink)
+This has been a long pending task of mine: make a portfolio site. Idk why but i never made this when i started coding lol. So i decided to make this as a sample project to learn astro. Now added a cool little vs code theme too!!
 
-## Heres what pages exist:
+## Pages:
 - index.astro (the main page with all the subsections)
 - projects.astro (the page that contains all my projects)
 
@@ -10,11 +10,12 @@ This has been a long pending task of mine: make a portfolio site. Idk why but i 
 - About (about me)
 - Languages (languages I know)
 - Projects (some of my cool projects)
+- Guestbook (sign my guestbook)
 
 ## Tech stack
 - Astro (main framework)
 - Typescript (some components)
-- Tailwind CSS (styling)
+- Tailwind and CSS (styling)
 
 ## Gallery
 <img width="1918" height="966" alt="image" src="https://github.com/user-attachments/assets/3427af10-2633-4754-aa00-914dfcbdebe9" />
